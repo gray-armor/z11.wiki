@@ -1,0 +1,9 @@
+# Overview
+
+Virtual Objectは3D空間でのひとまとまりのObjectを表します。
+Virtual Objectに対してComponentを紐づけていくことでそのObjectの見た目や性質、振る舞いを決めることができます。
+
+Componentはそれ自体がWayland Interfaceとして定義され、Component Interfaceを作成する時の引数に紐づけるVirtual Objectを指定します。
+Componentは外部のInterfaceが定義することもできますが、その場合はそのInterfaceがComponentであることを明記しなければいけません 
+
+Virtual Objectをdestroyする場合、クライアントは先に紐づいている全てのComponentをdestroyする必要があります。
