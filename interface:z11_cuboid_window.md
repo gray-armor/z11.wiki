@@ -8,3 +8,9 @@ Cuboid windowの外側に存在するものは表示されない可能性があ�
 windowサイズの変更をCompositorに要求する、要求が必ず満たされるとは限らない。
 
 クライアントは対応するVirtual Objectの最初のcommitの前にこのリクエストを送らなければいけない。
+
+## configure
+
+windowサイズが変更されたことをclientに通知する。
+
+本当はclientはack_configureを返すようにプロトコル上定義し、ack_configureが返された次のcommitからそのwindowサイズを適用するようにしなければ、1フレーム描画がズレる可能性があるが、ここではとりあえず省略する。
