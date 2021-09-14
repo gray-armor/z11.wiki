@@ -3,4 +3,8 @@ virtual objectと1対1で存在し、virtual objectの外側の大きさを定�
 
 Cuboid windowの外側に存在するものは表示されない可能性がある。
 
-## Subsection
+## request_window_resize
+
+windowサイズの変更をCompositorに要求する、要求が必ず満たされるとは限らない。
+
+クライアントは対応するVirtual Objectの最初のcommitの前にこのリクエストを送らなければいけない。
