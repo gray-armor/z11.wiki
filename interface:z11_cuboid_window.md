@@ -14,3 +14,13 @@ windowサイズの変更をCompositorに要求する、要求が必ず満たさ�
 windowサイズが変更されたことをclientに通知する。
 
 本当はclientはack_configureを返すようにプロトコル上定義し、ack_configureが返された次のcommitからそのwindowサイズを適用するようにしなければ、1フレーム描画がズレる可能性があるが、ここではとりあえず省略する。
+
+## move
+
+cuboid window を ユーザの操作に合わせて動かし始める。
+このリクエストはbutton pressやtouch downなどのイベントに対して行われる必要がある。
+また、serialでそのイベントがどれかを伝える。
+compositorはsurfaceの状態によってこのリクエストを無視することがある。
+
+このrequestが無視されずにアクセプトされた場合、cuboid window はそのデバイスのfocusを失う。
+moveの様子を可視化するか、どう可視化するかはcompositor次第である。
